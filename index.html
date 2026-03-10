@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumea Login</title>
+    </title>
+</head>
+<body>
+    <style>
+        body{background-color: #C47623;}
+        .card{background-color: #352323;
+              padding: 20px;
+              margin-top: 45px;
+              border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;}
+        h1{color: white;
+           font-family: Arial, sans-serif;}
+        .login-form{display: flex;
+                    flex-direction: column;
+                    gap: 15px;
+                    width: 100%;
+                    max-width: 300px;}
+        input{padding: 12px;
+              border: none;
+              border-radius: 5px;
+              font-size: 14px;
+              font-family: Arial, sans-serif;}
+        input::placeholder{color: #999;}
+        button{padding: 12px;
+               background-color: #C47623;
+               color: white;
+               border: none;
+               border-radius: 5px;
+               font-size: 16px;
+               font-weight: bold;
+               cursor: pointer;
+               font-family: Arial, sans-serif;
+               transition: 0.3s;}
+        button:hover{background-color: #A55F1A;}
+        a{color: #C47623;
+          text-decoration: none;
+          font-size: 14px;}
+        a:hover{text-decoration: underline;}
+        .footer{margin-top: 15px;
+                text-align: center;
+                color: #ccc;
+                font-size: 13px;}
+        .h1{color: #352323;
+            text-align: center;
+            margin-top: 15px;
+            font-family: 'Arial Black', Arial, sans-serif;
+            font-weight: bold;}
+    </style>
+    <h1 class="h1">Lumea</h1>
+    <div class="card">
+        <h1>LOG IN</h1>
+        <div class="login-form">
+            <input type="email" name="email" id="email" placeholder="Email"/>
+            <input type="password" name="password" id="password" placeholder="Password"/>
+            <a href="marketplace.html"><button onclick="handleLogin()">Login</button></a>
+            <div class="footer">
+                <p>Don't have an account? <a href="page.html">Sign up</a></p>
+                <p><a href="passwordreset.html">Forgot password?</a></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        function handleLogin(){
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if(email && password){
+                alert('Login successful for: ' + email);
+            } else {
+                alert('Please fill in all fields');
+            }
+        }
+    </script>
+</body>
+</html>

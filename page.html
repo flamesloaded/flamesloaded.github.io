@@ -1,0 +1,103 @@
+<html>
+<head>
+    <title>sign upPage</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</head>
+<body>
+    <style>
+        body{background-color: #C47623;
+             font-family: Arial, sans-serif;}
+        .card{background-color: #352323;
+              padding: 40px;
+              margin-top: 50px;
+              border-radius: 10px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              flex-direction: column;
+              max-width: 400px;
+              margin-left: auto;
+              margin-right: auto;}
+        h1{color: white;
+           margin-bottom: 20px;}
+        .signup-form{display: flex;
+                     flex-direction: column;
+                     gap: 15px;
+                     width: 100%;}
+        input{padding: 12px;
+              border: none;
+              border-radius: 5px;
+              font-size: 14px;
+              width: 100%;
+              box-sizing: border-box;}
+        input::placeholder{color: #999;}
+        input:focus{outline: 2px solid #C47623;}
+        .password-info{color: #ccc;
+                       font-size: 12px;
+                       margin-top: 5px;}
+        button{padding: 12px;
+               background-color: #C47623;
+               color: white;
+               border: none;
+               border-radius: 5px;
+               font-size: 16px;
+               font-weight: bold;
+               cursor: pointer;
+               transition: 0.3s;
+               width: 100%;}
+        button:hover{background-color: #A55F1A;}
+        .footer{margin-top: 20px;
+                text-align: center;
+                color: #ccc;
+                font-size: 14px;}
+        .footer a{color: #C47623;
+                  text-decoration: none;}
+        .footer a:hover{text-decoration: underline;}
+        .h1{color: #352323;
+            text-align: center;
+            margin-top: 15px;
+            font-family: 'Arial Black', Arial, sans-serif;
+            font-weight: bold;}
+        
+    </style>
+    <h1 class="h1">Lumea</h1>
+    <div class="card">
+        <h1>Sign Up</h1>
+        <form class="signup-form" onsubmit="handleSignUp(event)">
+            <input type="text" name="username" id="username" placeholder="Username" required/>
+            <input type="email" name="email" id="email" placeholder="Email" required/>
+            <input type="password" name="password" id="password" placeholder="Password" required/>
+            <input type="password" name="confirm-password" id="confirm-password" placeholder="Confirm Password" required/>
+            <div class="password-info">Password must be at least 6 characters</div>
+            <button type="submit">Sign Up</button>
+            <div class="footer">
+                <p>Already have an account? <a href="index.html">Log In</a></p>
+            </div>
+        </form>
+    </div>
+    <script>
+        function handleSignUp(event){
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if(password.length < 6){
+                alert('Password must be at least 6 characters');
+                return;
+            }
+            
+            if(password !== confirmPassword){
+                alert('Passwords do not match');
+                return;
+            }
+            
+            alert('Sign up successful for: ' + username);
+            // Here you would send data to backend
+        }
+    </script>
+</body>
+</html>
